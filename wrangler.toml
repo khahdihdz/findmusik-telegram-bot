@@ -1,0 +1,18 @@
+# Cloudflare Workers — cấu hình triển khai.
+# Secrets (TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, AUDD_API_TOKEN,
+# ACOUSTID_API_KEY) KHÔNG được ghi ở đây. Cấu hình bằng `wrangler secret put`
+# hoặc GitHub Actions (xem .github/workflows/deploy.yml và README.md).
+
+name = "findmusik-telegram-bot"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+
+# (Tùy chọn) Lưu lịch sử nhận diện + ngôn ngữ bằng Cloudflare KV.
+# Tạo KV namespace:
+#   npx wrangler kv namespace create HISTORY
+# rồi bỏ comment 3 dòng dưới và điền ID thật mà lệnh trên trả về.
+# Nếu chưa bind KV, bot vẫn nhận diện nhạc bình thường — chỉ tắt
+# tính năng /history và lưu ngôn ngữ (mã xử lý đã kiểm tra binding tồn tại).
+# [[kv_namespaces]]
+# binding = "HISTORY"
+# id = "PASTE_YOUR_KV_NAMESPACE_ID_HERE"

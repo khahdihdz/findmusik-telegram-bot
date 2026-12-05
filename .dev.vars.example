@@ -1,0 +1,7 @@
+# Copy thành .dev.vars khi chạy `wrangler dev` ở máy local.
+# Chỉ ghi TÊN biến ở đây — điền giá trị thật vào .dev.vars (đã có trong .gitignore).
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_WEBHOOK_SECRET=
+AUDD_API_TOKEN=
+# Không bắt buộc — để dành cho AcoustID trong tương lai, bản hiện tại chưa dùng.
+ACOUSTID_API_KEY=
